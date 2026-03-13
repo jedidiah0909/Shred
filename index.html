@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="theme-color" content="#0f0f0f" id="metaThemeColor"/>
+  <title>SHREDDED — Ultimate Full-Body Routine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ══ CUSTOM CURSOR ══ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-ring"></div>
+    <div class="cursor-cross cursor-cross-h"></div>
+    <div class="cursor-cross cursor-cross-v"></div>
+  </div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- ══ LOADER ══ -->
+  <div id="loader" role="status" aria-label="Loading">
+    <div class="loader-inner">
+      <div class="loader-icon" aria-hidden="true">
+        <svg viewBox="0 0 120 40" fill="none">
+          <rect x="2"   y="8"  width="10" height="24" rx="3" fill="currentColor" class="ldr-plate ldr-plate-l2"/>
+          <rect x="14"  y="12" width="8"  height="16" rx="2" fill="currentColor" class="ldr-plate ldr-plate-l1"/>
+          <rect x="22"  y="18" width="76" height="4"  rx="2" fill="currentColor" class="ldr-bar"/>
+          <rect x="98"  y="12" width="8"  height="16" rx="2" fill="currentColor" class="ldr-plate ldr-plate-r1"/>
+          <rect x="108" y="8"  width="10" height="24" rx="3" fill="currentColor" class="ldr-plate ldr-plate-r2"/>
+        </svg>
+      </div>
+      <div class="loader-brand">
+        <span class="lb-s">S</span><span class="lb-h">H</span><span class="lb-r">R</span><span class="lb-e">E</span><span class="lb-d">D</span><span class="lb-d2">D</span><span class="lb-e2">E</span><span class="lb-d3">D</span>
+      </div>
+      <div class="loader-reps" aria-hidden="true">
+        <span class="loader-rep-num" id="loaderRep">0</span>
+        <span class="loader-rep-label">/ 100</span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+        <div class="loader-bar-glow"></div>
+      </div>
+      <div class="loader-sub" id="loaderSub">Loading program…</div>
+    </div>
+  </div>
+
+  <!-- ══ NAVIGATION ══ -->
+  <nav class="site-nav" id="siteNav" role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav-brand">SHRED<span>.</span></a>
+
+    <!-- Desktop links -->
+    <ul class="nav-links" role="list">
+      <li><a href="#program">Program</a></li>
+      <li><a href="#tracker">Tracker</a></li>
+      <li><a href="#tips">Tips</a></li>
+      <li><a href="#motd">Motivation</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <!-- Today badge -->
+      <span class="nav-day-badge" id="todayBadge" aria-live="polite">Loading…</span>
+
+      <!-- Theme toggle -->
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light/dark mode" title="Toggle theme">
+        <span class="theme-icon theme-icon-dark" aria-hidden="true">
+          <!-- Moon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon-light" aria-hidden="true">
+          <!-- Sun -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Hamburger -->
+      <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ MOBILE MENU DRAWER ══ -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
+      <nav aria-label="Mobile navigation">
+        <ul role="list">
+          <li><a href="#home"    class="mm-link" data-idx="0">Home</a></li>
+          <li><a href="#program" class="mm-link" data-idx="1">Program</a></li>
+          <li><a href="#tracker" class="mm-link" data-idx="2">Tracker</a></li>
+          <li><a href="#tips"    class="mm-link" data-idx="3">Tips</a></li>
+          <li><a href="#motd"    class="mm-link" data-idx="4">Motivation</a></li>
+        </ul>
+      </nav>
+      <div class="mm-footer">
+        <button class="mm-theme-btn" id="mmThemeBtn" aria-label="Toggle theme">
+          <span class="mm-theme-label" id="mmThemeLabel">Switch to Light</span>
+          <span class="theme-icon theme-icon-dark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-light" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+        </button>
+        <span class="nav-day-badge" id="mmTodayBadge"></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+
+  <!-- ══ HERO — Futuristic WebGL (hero-futuristic.tsx port) ══ -->
+  <section class="hero" id="home">
+
+    <!-- WebGL canvas: depth-parallax image + scan line + dot-matrix bloom -->
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+    <!-- Gradient vignette keeps text readable over the canvas -->
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-noise"   aria-hidden="true"></div>
+
+    <!-- Text overlay — exact Html component layout -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">Mon–Sat · 2 programs per day · Full gym</p>
+
+      <!-- Word-by-word animated title (Html component behaviour) -->
+      <h1 class="hero-title" id="heroTitle">
+        <span class="line"><span id="hw0" class="hero-word">ULTIMATE</span></span>
+        <span class="line"><span id="hw1" class="hero-word">FULL-BODY</span></span>
+        <span class="line"><span id="hw2" class="hero-word red">ROUTINE</span></span>
+      </h1>
+
+      <!-- Subtitle (Html component subtitle) -->
+      <p class="hero-subtitle" id="heroSubtitle">High-intensity · Mon–Sat · Full Gym</p>
+
+      <div class="hero-stats" role="list">
+        <div class="hero-stat" role="listitem"><strong>6</strong><span>Days/Week</span></div>
+        <div class="hero-stat" role="listitem"><strong>48</strong><span>Exercises</span></div>
+        <div class="hero-stat" role="listitem"><strong>2</strong><span>Programs/Day</span></div>
+        <div class="hero-stat" role="listitem"><strong>∞</strong><span>Gains</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#program" class="btn btn-primary">Start Training</a>
+        <a href="#tracker" class="btn btn-outline">Track Progress</a>
+      </div>
+    </div>
+
+    <!-- "Scroll to explore" button — Html component explore-btn -->
+    <button class="explore-btn" id="exploreBtn" aria-label="Scroll to program">
+      Scroll to explore
+      <span class="explore-arrow" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+          <path d="M11 5V17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <path d="M6 12L11 17L16 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+    </button>
+
+  </section>
+
+  <!-- ══ WEEK STRIP ══ -->
+  <div class="week-strip" id="weekStrip" role="tablist" aria-label="Select training day">
+    <div class="week-strip-inner">
+      <button class="week-day-btn active" data-day="0" role="tab" aria-selected="true"  aria-controls="dayPanel0">
+        <span class="wd-day">Mon</span><span class="wd-focus">Chest + Tri</span>
+      </button>
+      <button class="week-day-btn" data-day="1" role="tab" aria-selected="false" aria-controls="dayPanel1">
+        <span class="wd-day">Tue</span><span class="wd-focus">Legs + Back</span>
+      </button>
+      <button class="week-day-btn" data-day="2" role="tab" aria-selected="false" aria-controls="dayPanel2">
+        <span class="wd-day">Wed</span><span class="wd-focus">Hams + Glutes</span>
+      </button>
+      <button class="week-day-btn" data-day="3" role="tab" aria-selected="false" aria-controls="dayPanel3">
+        <span class="wd-day">Thu</span><span class="wd-focus">Back + Bi</span>
+      </button>
+      <button class="week-day-btn" data-day="4" role="tab" aria-selected="false" aria-controls="dayPanel4">
+        <span class="wd-day">Fri</span><span class="wd-focus">Legs + Calves</span>
+      </button>
+      <button class="week-day-btn" data-day="5" role="tab" aria-selected="false" aria-controls="dayPanel5">
+        <span class="wd-day">Sat</span><span class="wd-focus">Shoulders + Abs</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ PROGRAM ══ -->
+  <section class="section program-section" id="program">
+    <div class="section-inner">
+      <p class="section-label js-reveal">— The Program</p>
+      <h2 class="section-title js-reveal">Your <em>daily</em><br/>battleplan</h2>
+      <div id="dayPanels" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- ══ TRACKER ══ -->
+  <section class="section tracker-section" id="tracker">
+    <div class="section-inner">
+      <p class="section-label js-reveal">— Progress Tracker</p>
+      <h2 class="section-title js-reveal">Measure the<br/><em>grind</em></h2>
+      <div class="tracker-grid">
+
+        <div class="tracker-card js-reveal">
+          <div class="tc-title">Week <span>Checkoff</span></div>
+          <div class="week-progress" id="weekProgress" role="list" aria-label="Weekly training days"></div>
+        </div>
+
+        <div class="tracker-card js-reveal">
+          <div class="tc-title">Current <span>Streak</span></div>
+          <div class="streak-display">
+            <div class="streak-num" id="streakNum" aria-live="polite">0</div>
+            <div class="streak-unit">days</div>
+          </div>
+          <div class="xp-bar-wrap" role="progressbar" aria-label="XP progress">
+            <div class="xp-bar" id="xpBar" style="width:0%"></div>
+          </div>
+          <div class="xp-labels">
+            <span>Level <span id="userLevel">1</span></span>
+            <span id="xpLabel">0 / 500 XP</span>
+          </div>
+          <p class="xp-hint">+50 XP per workout · +25 XP per PR</p>
+        </div>
+
+        <div class="tracker-card tracker-card-full js-reveal">
+          <div class="tc-title">Personal <span>Records</span></div>
+          <div class="pr-log" id="prLog" role="list" aria-label="Personal records"></div>
+          <div class="pr-add">
+            <input class="pr-input" id="prExName" placeholder="Exercise name…" aria-label="Exercise name"/>
+            <input class="pr-input pr-input-sm" id="prExVal" placeholder="Weight / reps…" aria-label="Weight or reps"/>
+            <button class="pr-submit" id="prSubmitBtn" aria-label="Log personal record">+ Log PR</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TIPS ══ -->
+  <section class="section tips-section" id="tips">
+    <div class="section-inner">
+      <p class="section-label js-reveal">— Shred Tips</p>
+      <h2 class="section-title js-reveal">Fuel the<br/><em>machine</em></h2>
+      <div class="tips-grid">
+        <article class="tip-card js-reveal"><span class="tip-icon" aria-hidden="true">🔥</span><h3 class="tip-title">Progressive Overload</h3><p class="tip-body">Add 2.5–5kg every week on main lifts. If you can't progress the weight, add a rep. Growth demands challenge.</p><span class="tip-accent" aria-hidden="true">01</span></article>
+        <article class="tip-card js-reveal"><span class="tip-icon" aria-hidden="true">💧</span><h3 class="tip-title">Hydration Protocol</h3><p class="tip-body">3–4L of water daily. Add electrolytes on training days. Dehydration kills performance by up to 20%.</p><span class="tip-accent" aria-hidden="true">02</span></article>
+        <article class="tip-card js-reveal"><span class="tip-icon" aria-hidden="true">🥩</span><h3 class="tip-title">Protein First</h3><p class="tip-body">Target 1g per lb of bodyweight daily. Prioritise whole food sources: chicken, eggs, beef, fish. Every. Single. Day.</p><span class="tip-accent" aria-hidden="true">03</span></article>
+        <article class="tip-card js-reveal"><span class="tip-icon" aria-hidden="true">😴</span><h3 class="tip-title">Sleep = Gains</h3><p class="tip-body">Muscle is built while you sleep, not in the gym. 7–9 hours minimum. No sleep = no recovery = no progress.</p><span class="tip-accent" aria-hidden="true">04</span></article>
+        <article class="tip-card js-reveal"><span class="tip-icon" aria-hidden="true">⏱️</span><h3 class="tip-title">Rest Intervals</h3><p class="tip-body">90–120 sec on compound lifts. 60 sec on isolation work. Use the timer — guessing destroys intensity.</p><span class="tip-accent" aria-hidden="true">05</span></article>
+        <article class="tip-card js-reveal"><span class="tip-icon" aria-hidden="true">🧠</span><h3 class="tip-title">Mind-Muscle Link</h3><p class="tip-body">Feel the target muscle contract on every rep. Ego weight with no connection is wasted effort. Control the movement.</p><span class="tip-accent" aria-hidden="true">06</span></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABS BANNER ══ -->
+  <div class="abs-banner" role="complementary" aria-label="The shred rule">
+    <p class="abs-banner-text">TRAIN ABS 5–6 DAYS WEEKLY<br/>NUTRITION + CONDITIONING REVEAL ABS</p>
+    <p class="abs-banner-sub">The shred rule — non-negotiable</p>
+  </div>
+
+  <!-- ══ DAILY MOTIVATION ══ -->
+  <section class="section motd-section" id="motd">
+    <div class="section-inner">
+      <p class="section-label js-reveal">— Daily Fuel</p>
+      <h2 class="section-title js-reveal">Today's<br/><em>mindset</em></h2>
+
+      <div class="motd-card js-reveal">
+        <!-- Background accent lines -->
+        <div class="motd-bg-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Day counter -->
+        <div class="motd-day-row">
+          <span class="motd-day-label">Day</span>
+          <span class="motd-day-num" id="motdDayNum">001</span>
+          <span class="motd-day-label">of 365</span>
+          <span class="motd-sep" aria-hidden="true">·</span>
+          <span class="motd-date" id="motdDate"></span>
+        </div>
+
+        <!-- Quote -->
+        <blockquote class="motd-quote" id="motdQuote">
+          <span class="motd-open-quote" aria-hidden="true">"</span>
+          <span id="motdText"></span>
+          <span class="motd-close-quote" aria-hidden="true">"</span>
+        </blockquote>
+
+        <!-- Attribution -->
+        <p class="motd-author" id="motdAuthor"></p>
+
+        <!-- Progress bar showing day in year -->
+        <div class="motd-year-wrap" aria-hidden="true">
+          <div class="motd-year-bar">
+            <div class="motd-year-fill" id="motdYearFill"></div>
+          </div>
+          <span class="motd-year-pct" id="motdYearPct"></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-brand">SHRED<span>.</span></div>
+    <p class="footer-note">Ultimate Full-Body Routine · Mon–Sat · High Intensity</p>
+    <button class="footer-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑ Top</button>
+  </footer>
+
+  <!-- ══ REST TIMER FAB ══ -->
+  <div class="timer-fab" id="timerFab">
+    <div class="timer-display" id="timerDisplay" role="timer" aria-live="polite">
+      <div class="timer-time" id="timerTime">01:30</div>
+      <div class="timer-label">Rest Timer</div>
+      <div class="timer-presets">
+        <button class="timer-preset" data-seconds="45">45s</button>
+        <button class="timer-preset" data-seconds="60">60s</button>
+        <button class="timer-preset" data-seconds="90">90s</button>
+        <button class="timer-preset" data-seconds="120">2m</button>
+        <button class="timer-preset" data-seconds="180">3m</button>
+      </div>
+      <div class="timer-progress-ring" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle class="ring-track" cx="40" cy="40" r="34"/><circle class="ring-fill" id="ringFill" cx="40" cy="40" r="34"/></svg>
+      </div>
+      <div class="timer-controls">
+        <button class="tc-btn" id="timerStartBtn">Start</button>
+        <button class="tc-btn" id="timerPauseBtn">Pause</button>
+        <button class="tc-btn" id="timerResetBtn">Reset</button>
+      </div>
+    </div>
+    <button class="timer-btn" id="timerToggleBtn" aria-label="Toggle rest timer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+    </button>
+  </div>
+
+  <!-- ══ EXERCISE IMAGE MODAL ══ -->
+  <div class="ex-modal" id="exModal" role="dialog" aria-modal="true" aria-label="Exercise details" aria-hidden="true">
+    <div class="ex-modal-backdrop" id="exModalBackdrop"></div>
+    <div class="ex-modal-box">
+
+      <!-- Teaching images: start + finish -->
+      <div class="ex-modal-img-wrap">
+        <div class="ex-modal-img-pair">
+          <div class="ex-modal-img-slot">
+            <img id="exModalImg"  src="" alt="" loading="lazy"/>
+            <span class="ex-modal-img-label">Start</span>
+          </div>
+          <div class="ex-modal-img-slot">
+            <img id="exModalImg2" src="" alt="" loading="lazy"/>
+            <span class="ex-modal-img-label">Finish</span>
+          </div>
+        </div>
+        <div class="ex-modal-img-overlay"></div>
+        <span class="ex-modal-muscle-tag" id="exModalMuscle"></span>
+      </div>
+
+      <!-- Info panel -->
+      <div class="ex-modal-info">
+        <div class="ex-modal-header">
+          <div>
+            <div class="ex-modal-num" id="exModalNum">01</div>
+            <h2 class="ex-modal-title" id="exModalTitle">Exercise Name</h2>
+          </div>
+          <button class="ex-modal-close" id="exModalClose" aria-label="Close">✕</button>
+        </div>
+
+        <div class="ex-modal-badges">
+          <span class="ex-modal-badge ex-modal-badge-sets" id="exModalSets"></span>
+          <span class="ex-modal-badge ex-modal-badge-type" id="exModalType"></span>
+        </div>
+
+        <div class="ex-modal-cues" id="exModalCues">
+          <!-- coaching cues injected by JS -->
+        </div>
+
+        <div class="ex-modal-tips" id="exModalTips">
+          <!-- pro tips injected by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
